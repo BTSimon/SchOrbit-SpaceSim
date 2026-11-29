@@ -62,7 +62,7 @@ void get_component_properties(void) {
 
 DataType graph_axis_next(DataType current, int jump) {
     const DataType types[] = {
-        TIMESTAMP, MASS, ACCELERATION, ALTITUDE, SPEED, THRUST, DATA_NONE
+        TIMESTAMP, MASS, ACCELERATION, ALTITUDE, SPEED, THRUST, DRAG, FUEL, TWR, DATA_NONE
     };
     const int type_count = (int)(sizeof(types) / sizeof(types[0]));
     int currentIndex = 0;

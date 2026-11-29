@@ -185,6 +185,12 @@ static const char *get_type_name(DataType type) {
             break;
         case THRUST:
             return "Thrust level";
+        case DRAG:
+            return "Drag";
+        case FUEL:
+            return "Fuel level";
+        case TWR:
+            return "Thrust-to-weight ratio";
         case DATA_NONE:
             return "None";
         default:

@@ -82,13 +82,16 @@ TelemetryStatus restart_telemetry(void) {
 }
 
 static bool parse_line(const char *line, DataLine *record) {
-    return sscanf(line, "%lf,%lf,%lf,%lf,%lf,%lf",
+    return sscanf(line, "%lf,%lf,%lf,%lf,%lf,%lf,%lf,%lf,%lf",
         &record->timestamp,
         &record->acceleration,
         &record->mass,
         &record->altitude,
         &record->speed,
-        &record->thrust) == 6;
+        &record->thrust,
+        &record->drag,
+        &record->fuel,
+        &record->twr) == 9;
 }
 
 static DataLine *open_telemetry(int *sizeOf) {
@@ -202,19 +205,22 @@ TelemetryStatus save_telemetry(void) {
 
     bool write_ok = fprintf(
         records,
-        "time,acceleration,mass,altitude,speed,thrust\n"
+        "time,acceleration,mass,altitude,speed,thrust,drag,fuel,twr\n"
     ) >= 0;
 
     for (int rec = 0; write_ok && rec < memoryRecordsCount; ++rec) {
         write_ok = fprintf(
             records,
-            "%.17g,%.17g,%.17g,%.17g,%.17g,%.17g\n",
+            "%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g\n",
             memoryRecords[rec].timestamp,
             memoryRecords[rec].acceleration,
             memoryRecords[rec].mass,
             memoryRecords[rec].altitude,
             memoryRecords[rec].speed,
-            memoryRecords[rec].thrust
+            memoryRecords[rec].thrust,
+            memoryRecords[rec].drag,
+            memoryRecords[rec].fuel,
+            memoryRecords[rec].twr
         ) >= 0;
     }
 
@@ -243,6 +249,9 @@ static double get_record_value(const DataLine *record, DataType recordType) {
         case ALTITUDE:      return record->altitude;
         case SPEED:         return record->speed;
         case THRUST:        return record->thrust;
+        case DRAG:          return record->drag;
+        case FUEL:          return record->fuel;
+        case TWR:           return record->twr;
         default:            return 0.0;
     }
 }

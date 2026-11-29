@@ -12,6 +12,9 @@ typedef struct {
     double altitude;
     double speed;
     double thrust;
+    double drag;
+    double fuel;
+    double twr;
 } DataLine;
 
 typedef enum {
@@ -20,6 +23,9 @@ typedef enum {
     ACCELERATION,
     ALTITUDE,
     SPEED,
+    DRAG,
+    FUEL,
+    TWR,
     THRUST,
     DATA_NONE
 } DataType;

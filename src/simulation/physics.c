@@ -120,6 +120,8 @@ void physics_loop(double delta_time) {
         }
 
         
+        double thrust_to_weight = gameState.shipParams.thrust / (gameState.shipParams.mass * current_g.y);
+
         DataLine current_entry;
         current_entry.timestamp = gameState.shipParams.elapsed_time;
         current_entry.acceleration = net_acceleration.y;
@@ -127,6 +129,18 @@ void physics_loop(double delta_time) {
         current_entry.altitude = gameState.shipParams.realPosition.y;
         current_entry.speed = gameState.shipParams.speed.y;
         current_entry.thrust = gameState.thrust_level;
+        current_entry.drag = -drag_acc.y;
+        current_entry.fuel = gameState.shipParams.fuel;
+        current_entry.twr = -thrust_to_weight;
+
+        double time = gameState.shipParams.elapsed_time;
+        if (200 < time && time < 400 && (int)(time*10)%2 != 0) {
+            return;
+        } else if (400 < time && time < 800 && (int)(time*10)%4 != 0) {
+            return;
+        } else if (800 < time && (int)(time*10)%8 != 0) {
+            return;
+        }
 
         static bool telemetry_failure_reported;
         if (record_telemetry(current_entry) != TELEMETRY_STATUS_OK &&
