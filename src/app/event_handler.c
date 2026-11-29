@@ -3,6 +3,7 @@
 #include "../../headers/main.h"
 #include "../../headers/game_state.h"
 #include "../../headers/telemetry.h"
+#include "../../headers/debugmalloc.h"
 
 #include <stdio.h>
 

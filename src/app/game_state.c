@@ -1,4 +1,5 @@
 #include "../../headers/game_state.h"
+#include "../../headers/debugmalloc.h"
 #include <stdio.h> 
 
 GameState gameState;

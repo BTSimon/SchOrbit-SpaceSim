@@ -11,11 +11,12 @@ static const SDL_Color COLOR_GRAPH_POINT1 = {255, 26, 0, 128};
 static const SDL_Color COLOR_GRAPH_POINT2 = {0, 255, 26, 128};
 
 /*
-static const SDL_Color COLOR_ACCENT = {71, 205, 224, 255};
-static const SDL_Color COLOR_PANEL = {8, 17, 33, 255};
-static const SDL_Color COLOR_PANEL_HEADER = {13, 34, 56, 255};
-static const SDL_Color COLOR_PANEL_BORDER = {28, 104, 137, 255};
-static const SDL_Color COLOR_ROW_DIVIDER = {24, 55, 78, 255}; */
+
+    SDL3 basics and framework are from 
+    -   https://wiki.libsdl.org/SDL3/FrontPage
+    -   https://wiki.libsdl.org/SDL3/Tutorials
+
+*/
 
 static SDL_FPoint *points_1 = NULL;
 static SDL_FPoint *points_2 = NULL;
@@ -48,6 +49,7 @@ static void render_statistics_values_at(
     float y,
     float row_spacing
 ) {
+    // This function realitically should be in the test window module, but i left it here cause it has the name "statistic" in it :)
     render_statistic(
         renderer,
         font,
@@ -95,6 +97,7 @@ static SDL_FPoint *create_points_array(
     float max_width,
     float max_height
 ) {
+    
     if (values_x == NULL || values_y == NULL || valuesSize <= 0) {
         return NULL;
     }
@@ -104,6 +107,7 @@ static SDL_FPoint *create_points_array(
         return NULL;
     }
 
+    //Finding min and max to set the total boundary on the draph
     double minval_x = values_x[0];
     double maxval_x = values_x[0];
     for (int i = 0; i<valuesSize; i++) {
@@ -126,6 +130,7 @@ static SDL_FPoint *create_points_array(
         }
     }
 
+    //Based on the min and max values, we set the range of the values that determines where each point is on the graph
     double range_x = maxval_x-minval_x;
     double range_y = maxval_y-minval_y;
     for (int i = 0; i<valuesSize; i++) {
@@ -161,6 +166,7 @@ static bool find_min_max(
 }
 
 static const char *get_type_name(DataType type) {
+    //Getting the dispyla name from the enum type
     switch (type)
     {
         case ACCELERATION:
@@ -189,16 +195,20 @@ static const char *get_type_name(DataType type) {
 
 void render_graph_baselines(SDL_Renderer *renderer, TTF_Font *font) {
     SDL_SetRenderDrawColor(renderer, COLOR_GRAPH.r, COLOR_GRAPH.g, COLOR_GRAPH.b, COLOR_GRAPH.a);
+
+    //Rendering the 2 main axes
     SDL_RenderLine(renderer, 50, 50, 50, 525);
     SDL_RenderLine(renderer, 50, 525, 950, 525);
 
-
+    //Rendering the little lines on the axes
     for (int x = 50; x<525; x+=50) {
         SDL_RenderLine(renderer, 45, x, 55, x);
     }
     for (int y = 100; y<=950; y+=50) {
         SDL_RenderLine(renderer, y, 520, y, 530);
     }
+
+    //renderiong the graph name texts
     const char *text_x = get_type_name(gameState.statisticsParams.x_axis);
     render_text(renderer, font, text_x, 500, 540, COLOR_TEXT);
 
@@ -212,6 +222,8 @@ void render_graph_baselines(SDL_Renderer *renderer, TTF_Font *font) {
         COLOR_GRAPH_POINT1.b,
         COLOR_GRAPH_POINT1.a
     );
+
+    //Rendering the graph 1 attributes
     SDL_RenderLine(renderer, 70, 24, 92, 24);
     char graph_1_label[96];
     snprintf(
@@ -236,6 +248,8 @@ void render_graph_baselines(SDL_Renderer *renderer, TTF_Font *font) {
         COLOR_GRAPH_POINT2.b,
         COLOR_GRAPH_POINT2.a
     );
+
+    //Rendering the graph 2 attributes
     SDL_RenderLine(renderer, 300, 24, 322, 24);
     char graph_2_label[96];
     snprintf(
@@ -278,31 +292,25 @@ void render_graph_lines(SDL_Renderer *renderer) {
                 gameState.statisticsParams.source
             );
 
+        //Collecting the dataset and creating the datapoints to be rendered
         SDL_FPoint *new_points_1 = NULL;
         SDL_FPoint *new_points_2 = NULL;
         const bool have_valid_x = x_values != NULL && new_count > 0;
-        const bool have_valid_y1 = gameState.statisticsParams.y_axis == DATA_NONE ||
-            (y_values != NULL && new_count == y_count);
-        const bool have_valid_y2 = gameState.statisticsParams.y2_axis == DATA_NONE ||
-            (y2_values != NULL && new_count == y2_count);
+        const bool have_valid_y1 = gameState.statisticsParams.y_axis == DATA_NONE || (y_values != NULL && new_count == y_count);
+        const bool have_valid_y2 = gameState.statisticsParams.y2_axis == DATA_NONE || (y2_values != NULL && new_count == y2_count);
         if (have_valid_x && have_valid_y1 && have_valid_y2) {
             if (gameState.statisticsParams.y_axis != DATA_NONE) {
-                new_points_1 = create_points_array(
-                    x_values, y_values, new_count, 50, 525, 900, 475
-                );
+                new_points_1 = create_points_array(x_values, y_values, new_count, 50, 525, 900, 475);
             }
             if (gameState.statisticsParams.y2_axis != DATA_NONE) {
-                new_points_2 = create_points_array(
-                    x_values, y2_values, new_count, 50, 525, 900, 475
-                );
+                new_points_2 = create_points_array(x_values, y2_values, new_count, 50, 525, 900, 475);
             }
         }
 
-        graph_1_has_values = gameState.statisticsParams.y_axis != DATA_NONE &&
-            find_min_max(y_values, y_count, &graph_1_min, &graph_1_max);
-        graph_2_has_values = gameState.statisticsParams.y2_axis != DATA_NONE &&
-            find_min_max(y2_values, y2_count, &graph_2_min, &graph_2_max);
+        graph_1_has_values = gameState.statisticsParams.y_axis != DATA_NONE && find_min_max(y_values, y_count, &graph_1_min, &graph_1_max);
+        graph_2_has_values = gameState.statisticsParams.y2_axis != DATA_NONE && find_min_max(y2_values, y2_count, &graph_2_min, &graph_2_max);
 
+        //freeing the used dynamic arrays
         free(x_values);
         free(y_values);
         free(y2_values);
@@ -311,10 +319,11 @@ void render_graph_lines(SDL_Renderer *renderer) {
         free(points_2);
         points_1 = new_points_1;
         points_2 = new_points_2;
-        points_count = have_valid_x && have_valid_y1 && have_valid_y2
-            ? new_count
-            : 0;
+
+        points_count = have_valid_x && have_valid_y1 && have_valid_y2 ? new_count : 0;
+        // If there are no valid values in either x, y1, or y2, no points get displayed
         if (points_count == 0) {
+            //Freeing and setting NULL for the points value to indicate no rendering is required
             free(points_1);
             free(points_2);
             points_1 = NULL;
@@ -322,6 +331,8 @@ void render_graph_lines(SDL_Renderer *renderer) {
         }
         gameState.statisticsParams.graph_changed = false;
     }
+
+    //Drawing the lines from the points
     SDL_SetRenderDrawColor(renderer, COLOR_GRAPH_POINT1.r, COLOR_GRAPH_POINT1.g, COLOR_GRAPH_POINT1.b, COLOR_GRAPH_POINT1.a);
 
     for (int i = 0; points_1 != NULL && i<points_count-1; i++) {

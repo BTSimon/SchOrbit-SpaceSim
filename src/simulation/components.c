@@ -1,4 +1,5 @@
 #include "../../headers/components.h"
+#include "../../headers/debugmalloc.h"
 
 static const NoseProperties noses[NOSE_TYPE_COUNT] = {
     [NOSE_STANDARD] = {

@@ -1,10 +1,19 @@
 #include "../../headers/physics.h"
 #include "../../headers/game_state.h"
 #include "../../headers/telemetry.h"
+#include "../../headers/debugmalloc.h"
 
 #include <math.h>
 #include <stdbool.h>
 #include <stdio.h>
+
+/*
+
+    Majority of physics calculations are from 
+    -   https://science.nasa.gov/learn/basics-of-space-flight/
+    -   https://en.wikipedia.org/wiki/Spacecraft_flight_dynamics
+
+*/
 
 Vector calculate_gravity(double distance_from_earth) {
     Vector g_force;

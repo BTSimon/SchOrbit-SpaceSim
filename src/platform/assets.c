@@ -1,4 +1,5 @@
 #include "../../headers/assets.h"
+#include "../../headers/debugmalloc.h"
 
 const SDL_FPoint ship_hull[] = {
     {0.0f, -82.0f},

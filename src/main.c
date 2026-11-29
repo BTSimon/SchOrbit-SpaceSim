@@ -5,6 +5,7 @@
 #include "../headers/game.h"
 #include "../headers/window.h"
 #include "../headers/telemetry.h"
+#include "../headers/debugmalloc.h"
 
 /*
 PROJECT SchORBIT by Bartha-Tóth Simon

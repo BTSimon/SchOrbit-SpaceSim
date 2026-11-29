@@ -2,6 +2,7 @@
 #include "../../headers/assets.h"
 #include "../../headers/game_state.h"
 #include "../../headers/window_renderers.h"
+#include "../../headers/debugmalloc.h"
 
 #include <stddef.h>
 
@@ -15,6 +16,14 @@ static const SDL_Color COLOR_FIRE_ORANGE = {255, 91, 24, 255};
 static const SDL_Color COLOR_FIRE_GOLD = {255, 196, 66, 255};
 static const SDL_Color COLOR_COCKPIT = {255, 153, 47, 255};
 static const size_t MAX_SHIP_POLYGON_POINTS = 32;
+
+/*
+
+    SDL3 basics and framework are from 
+    -   https://wiki.libsdl.org/SDL3/FrontPage
+    -   https://wiki.libsdl.org/SDL3/Tutorials
+
+*/
 
 static SDL_FPoint translate_point(SDL_FPoint point, Coordinates position) {
     return (SDL_FPoint){

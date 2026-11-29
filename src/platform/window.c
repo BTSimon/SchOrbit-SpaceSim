@@ -9,6 +9,15 @@
 #include "../../headers/ui.h"
 #include "../../headers/window.h"
 #include "../../headers/window_renderers.h"
+#include "../../headers/debugmalloc.h"
+
+/*
+
+    SDL3 basics and framework are from 
+    -   https://wiki.libsdl.org/SDL3/FrontPage
+    -   https://wiki.libsdl.org/SDL3/Tutorials
+
+*/
 
 static const char *WINDOW_TITLE = "SchORBIT";
 static const int WINDOW_WIDTH = 1000;

@@ -1,5 +1,6 @@
 #include "../../headers/window_renderers.h"
 #include "../../headers/game_state.h"
+#include "../../headers/debugmalloc.h"
 
 #include <stdio.h>
 
@@ -7,6 +8,14 @@ static const SDL_Color COLOR_TEXT = {255, 255, 255, 255};
 static const SDL_Color COLOR_MUTED = {133, 170, 193, 255};
 static const SDL_Color COLOR_SELECTED = {35, 103, 132, 220};
 static const SDL_Color COLOR_SELECTED_BORDER = {71, 205, 224, 255};
+
+/*
+
+    SDL3 basics and framework are from 
+    -   https://wiki.libsdl.org/SDL3/FrontPage
+    -   https://wiki.libsdl.org/SDL3/Tutorials
+
+*/
 
 static void render_component_row(
     SDL_Renderer *renderer,
@@ -64,7 +73,7 @@ static void render_draft_summary(SDL_Renderer *renderer, TTF_Font *font) {
     render_text(renderer, font, value, 698.0f, 250.0f, COLOR_TEXT);
     snprintf(value, sizeof(value), "Propellant flow: %.1f kg/s", propellant_flow);
     render_text(renderer, font, value, 698.0f, 282.0f, COLOR_TEXT);
-    snprintf(value, sizeof(value), "Initial TWR: %.2f", thrust_to_weight);
+    snprintf(value, sizeof(value), "Initial Thrust-to-weight: %.2f", thrust_to_weight);
     const SDL_Color twr_color = thrust_to_weight >= 1.0 ? COLOR_SELECTED_BORDER : (SDL_Color){255, 177, 117, 255};
     render_text(renderer, font, value, 698.0f, 314.0f, twr_color);
 }

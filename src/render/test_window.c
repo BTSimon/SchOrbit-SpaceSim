@@ -1,5 +1,5 @@
 #include "../../headers/window_renderers.h"
-
+#include "../../headers/debugmalloc.h"
 #include "../../headers/game_state.h"
 
 #include <math.h>
@@ -9,6 +9,14 @@
 static const SDL_Color COLOR_TEXT = {255, 255, 255, 255};
 static const SDL_Color COLOR_THRUST = {255, 91, 24, 255};
 static const SDL_Color COLOR_FUEL = {83, 213, 170, 255};
+
+/*
+
+    SDL3 basics and framework are from 
+    -   https://wiki.libsdl.org/SDL3/FrontPage
+    -   https://wiki.libsdl.org/SDL3/Tutorials
+
+*/
 
 typedef struct {
     double altitude;

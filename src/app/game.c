@@ -2,6 +2,7 @@
 #include "../../headers/physics.h"
 #include "../../headers/game_state.h"
 #include "../../headers/telemetry.h"
+#include "../../headers/debugmalloc.h"
 #include <SDL3/SDL.h>
 
 

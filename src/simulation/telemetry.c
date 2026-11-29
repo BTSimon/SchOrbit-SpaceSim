@@ -9,8 +9,11 @@
 #include "../../headers/debugmalloc.h"
 
 /*
-    Correct (?) workflow for the given telemetry recording session
-    init -> create the file
+   
+    File and error handling logic basics are from:
+    -   https://www.geeksforgeeks.org/c/basics-file-handling-c/
+    -   https://www.w3schools.com/c/c_files.php
+
 */
 
 static FILE *records;

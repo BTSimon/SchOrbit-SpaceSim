@@ -1,4 +1,5 @@
 #include "../../headers/ui.h"
+#include "../../headers/debugmalloc.h"
 
 UI_ACTIONS ui_handle_event(SDL_Event *event) {
     switch (event->key.key) {
