@@ -9,12 +9,7 @@
 
 /*
 PROJECT SchORBIT by Bartha-Tóth Simon
-Date of latest update: 2026.11.09
-
-
-TO BE REMOVED FROM FILES OTHER THAN PROJECT SUBMISSION:
-
-NEPTUN: MGNNGD
+Date of latest update: 2026.12.07
 
 */
 
